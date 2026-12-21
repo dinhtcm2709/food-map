@@ -1,7 +1,7 @@
 // Service worker: cache vỏ ứng dụng để mở được khi không có mạng.
 // Mỗi lần phát hành: tăng CACHE_VERSION (cùng APP_VERSION trong js/version.js).
 
-const CACHE_VERSION = 'foodmap-v0.3.0';
+const CACHE_VERSION = 'foodmap-v0.4.0';
 const SHELL = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const SHELL = [
   './js/utils.js',
   './js/icons.js',
   './js/camera.js',
+  './js/route.js',
   './js/theme.js',
   './js/backup.js',
   './js/version.js',
@@ -22,6 +23,7 @@ const SHELL = [
   './js/views/form.js',
   './js/views/map.js',
   './js/views/settings.js',
+  './js/views/route.js',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/apple-touch-icon.png',

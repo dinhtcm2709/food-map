@@ -4,6 +4,7 @@
 //   #/add           thêm mới
 //   #/place/:id     chi tiết
 //   #/edit/:id      sửa
+//   #/route/:id     chỉ đường trong app
 //   #/settings      cài đặt, sao lưu
 
 import { revokeAll } from './photo.js';
@@ -17,6 +18,7 @@ const routes = [
   { re: /^\/add$/, tab: 'add', load: () => import('./views/form.js') },
   { re: /^\/edit\/([\w-]+)$/, tab: '', keys: ['id'], load: () => import('./views/form.js') },
   { re: /^\/place\/([\w-]+)$/, tab: '', keys: ['id'], load: () => import('./views/detail.js') },
+  { re: /^\/route\/([\w-]+)$/, tab: '', keys: ['id'], load: () => import('./views/route.js') },
   { re: /^\/settings$/, tab: 'settings', load: () => import('./views/settings.js') },
 ];
 

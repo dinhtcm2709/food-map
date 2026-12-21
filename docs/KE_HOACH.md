@@ -22,7 +22,13 @@
 - [x] Đánh giá nửa sao
 - [x] Muốn quay lại (yêu thích) + lọc
 
-## v0.4 - Dùng thật, sửa vặt
+## v0.4 - Chỉ đường trong app (đã có)
+
+- [x] Tuyến xe / đi bộ, các bước tiếng Việt, dẫn đường bám GPS, tìm lại khi lệch
+- [ ] Đọc hướng dẫn bằng giọng nói (Web Speech, tiếng Việt tuỳ máy)
+- [ ] Xoay bản đồ theo hướng đi
+
+## v0.5 - Dùng thật, sửa vặt
 
 - [ ] Dùng thử 1-2 tuần trên điện thoại, ghi lỗi vào `TRANG_THAI.md`
 - [ ] Thẻ (tag) tự do: "đi với gia đình", "view đẹp", "muốn quay lại"...
@@ -32,7 +38,7 @@
 - [ ] Nhắc sao lưu nếu lâu chưa xuất file
 - [ ] Lọc theo khu vực / thành phố, theo khoảng cách gần mình
 
-## v0.5 - Nhiều lần ghé
+## v0.6 - Nhiều lần ghé
 
 - [ ] Một địa điểm có nhiều lần ghé (ngày, món, ảnh, chi phí từng lần)
 - [ ] Thống kê: số quán, chi tiêu theo tháng, loại hay đi

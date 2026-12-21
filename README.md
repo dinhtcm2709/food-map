@@ -9,13 +9,13 @@ Chạy trên điện thoại như một app (PWA), dữ liệu nằm trên máy,
 - Chụp ảnh / chọn nhiều ảnh, tự nén cho nhẹ
 - Tự lấy vị trí GPS, chỉnh vị trí bằng cách chạm bản đồ, tra địa chỉ từ toạ độ
 - Danh sách: tìm kiếm (gõ không dấu được), lọc theo loại, sắp xếp
-- Bản đồ tất cả địa điểm, nút chỉ đường (mở Google Maps), chia sẻ
+- Bản đồ tất cả địa điểm, chỉ đường ngay trong app (xe / đi bộ), chia sẻ
 - Sao lưu / khôi phục toàn bộ dữ liệu kèm ảnh ra 1 file
 
 ## Chạy thử
 
 ```
-python -m http.server 8000 -d app
+python scripts/serve.py
 ```
 
 Mở http://localhost:8000

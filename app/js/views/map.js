@@ -23,7 +23,7 @@ export async function render(root, _params, ctx) {
   const markers = places.map(p => {
     const c = cat(p.category);
     return L.marker([p.lat, p.lng], { icon: pinIcon(L, c.color, icon(c.icon)) }).addTo(map)
-      .bindPopup(`<a href="#/place/${p.id}">${esc(p.name)}</a>${starsHtml(p.rating)}`);
+      .bindPopup(`<a href="#/place/${p.id}">${esc(p.name)}</a>${starsHtml(p.rating)}<a class="pop-route" href="#/route/${p.id}">${icon('navigate', 'sm')} Chỉ đường</a>`);
   });
 
   if (markers.length) {
