@@ -4,7 +4,8 @@
 
 ## Hiện tại
 
-- Bản hiện tại: v0.2.0 (giao diện mới, chọn tone màu, chế độ tối).
+- Bản hiện tại: v0.3.0 (camera kiểu Locket, đánh giá nửa sao, Muốn quay lại).
+- Camera mới chỉ thử bằng luồng giả lập trên máy tính, **cần thử trên iPhone/Android thật**.
 - Repo: https://github.com/dinhtcm2709/food-map
 - App: https://dinhtcm2709.github.io/food-map/ (GitHub Pages, deploy bằng Actions)
 

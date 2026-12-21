@@ -28,6 +28,7 @@ export async function render(root, _params, ctx) {
     </div>
     <div class="chips" id="chips">
       <button class="chip" data-cat="">Tất cả</button>
+      <button class="chip" data-cat="fav" style="--cat:#e0484f">${icon('heartFill')}Muốn quay lại</button>
       ${CATEGORIES.map(c => `<button class="chip" data-cat="${c.id}" style="--cat:${c.color}">${icon(c.icon)}${c.label}</button>`).join('')}
     </div>
     <div class="toolbar">
@@ -55,7 +56,7 @@ export async function render(root, _params, ctx) {
   function draw() {
     const q = noAccent(state.q);
     let list = places.filter(p =>
-      (!state.cat || p.category === state.cat) &&
+      (!state.cat || (state.cat === 'fav' ? p.favorite : p.category === state.cat)) &&
       (!q || noAccent([p.name, p.address, p.note, p.dishes].join(' ')).includes(q)));
     if (state.sort === 'rating') list = [...list].sort((a, b) => (b.rating || 0) - (a.rating || 0));
     if (state.sort === 'name') list = [...list].sort((a, b) => a.name.localeCompare(b.name, 'vi'));
@@ -72,7 +73,7 @@ export async function render(root, _params, ctx) {
         <a class="card" href="#/place/${p.id}">
           ${thumbs[p.id] ? `<img class="thumb" src="${thumbs[p.id]}" alt="" loading="lazy">` : `<span class="thumb">${catBadge(c, 'lg')}</span>`}
           <div class="info">
-            <h3 class="ellipsis">${esc(p.name)}</h3>
+            <h3><span class="ellipsis">${esc(p.name)}</span>${p.favorite ? icon('heartFill', 'fav-mini') : ''}</h3>
             <div class="meta">${starsHtml(p.rating)}${p.price ? `<span class="price">${PRICES[p.price]}</span>` : ''}</div>
             <div class="meta">${sub}</div>
             ${p.address ? `<div class="meta">${icon('pin', 'sm')}<span class="ellipsis">${esc(p.address)}</span></div>` : ''}

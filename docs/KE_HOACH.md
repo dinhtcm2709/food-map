@@ -16,15 +16,23 @@
 - [x] Chọn tone màu, chế độ sáng/tối
 - [x] Icon app mới
 
-## v0.3 - Dùng thật, sửa vặt
+## v0.3 - Camera, đánh giá (đã có)
+
+- [x] Camera kiểu Locket, chú thích ảnh
+- [x] Đánh giá nửa sao
+- [x] Muốn quay lại (yêu thích) + lọc
+
+## v0.4 - Dùng thật, sửa vặt
 
 - [ ] Dùng thử 1-2 tuần trên điện thoại, ghi lỗi vào `TRANG_THAI.md`
 - [ ] Thẻ (tag) tự do: "đi với gia đình", "view đẹp", "muốn quay lại"...
 - [ ] Danh sách "Muốn đi" (chưa đi, lưu trước)
+- [ ] Chấm điểm chi tiết (món, không gian, phục vụ, giá) nếu thấy cần
+- [ ] Đổi ảnh bìa, sắp xếp lại ảnh
 - [ ] Nhắc sao lưu nếu lâu chưa xuất file
 - [ ] Lọc theo khu vực / thành phố, theo khoảng cách gần mình
 
-## v0.4 - Nhiều lần ghé
+## v0.5 - Nhiều lần ghé
 
 - [ ] Một địa điểm có nhiều lần ghé (ngày, món, ảnh, chi phí từng lần)
 - [ ] Thống kê: số quán, chi tiêu theo tháng, loại hay đi

@@ -7,3 +7,4 @@
 - Làm MVP v0.1: thêm/sửa/xoá địa điểm, ảnh, GPS, bản đồ, tìm kiếm, sao lưu.
 - Tạo repo GitHub `food-map` (public), bật Pages nguồn GitHub Actions, deploy bản đầu.
 - v0.2.0: làm lại giao diện. Bỏ emoji, dùng bộ icon SVG nét riêng; mỗi loại địa điểm có màu + icon; ghim bản đồ theo loại; icon app mới (tô + đũa + hơi nóng); chọn tone màu (6 tone) và sáng/tối/theo máy; thanh tab 3 ô cân đối, Cài đặt lên góc trên; giá theo ₫.
+- v0.3.0: camera trong app kiểu Locket (khung vuông bo góc, chụp liên tục, chú thích trên ảnh, đổi camera trước/sau, đèn trên Android, nút Back chỉ đóng camera); đánh giá nửa sao (chạm nửa sao / vuốt, hiện 4,5 + nhận xét); ảnh chi tiết dạng trượt vuông có chú thích; "Muốn quay lại" (tim) + lọc; tự điền địa chỉ sau khi lấy GPS.

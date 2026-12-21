@@ -22,6 +22,7 @@ App cá nhân trên điện thoại: lưu quán ăn/địa điểm đã đi, ch�
 | `app/js/photo.js` | Nén ảnh (cạnh dài 1600px, thumb 320px, JPEG 0.8) |
 | `app/js/geo.js` | GPS, tra địa chỉ, nạp Leaflet, link Google Maps |
 | `app/js/backup.js` | Xuất/nhập file sao lưu JSON (ảnh dạng base64) |
+| `app/js/camera.js` | Camera kiểu Locket (`getUserMedia`, khung vuông 1440px, chú thích ảnh); không mở được thì chọn từ thư viện |
 | `app/js/icons.js` | Bộ icon SVG nét tự vẽ: `icon('ten')`, `<i data-icon="ten">` |
 | `app/js/theme.js` | Tone màu + sáng/tối, lưu `localStorage` (`foodmap.theme`), nạp sớm trong `<head>` |
 | `app/js/utils.js` | Danh mục (icon + màu riêng), mức giá ₫, hàm định dạng |
@@ -39,6 +40,7 @@ App cá nhân trên điện thoại: lưu quán ăn/địa điểm đã đi, ch�
 - **Không dùng emoji** trong giao diện: dùng `icon()` từ `icons.js` (thêm icon mới: nét 1.8, khung 24x24).
 - Màu luôn qua biến CSS (`--c-primary`, `--c-soft`, `--c-on-soft`, `--c-bg`, `--c-card`, `--c-border`) để đổi tone/tối không vỡ.
 - Đổi icon app: sửa `scripts/tao_icon.py` rồi chạy lại (tạo cả PNG và `icon.svg`).
+- Dữ liệu: `places.rating` là số bước 0,5 (0 = chưa chấm), `places.favorite` (Muốn quay lại); `photos.caption` (chú thích kiểu Locket). Ảnh đầu tiên trong `photoIds` là ảnh bìa.
 - Ô nhập `font-size >= 16px` (iOS không tự phóng to). Giao diện ưu tiên điện thoại dọc.
 - Không đưa vào repo: dữ liệu thật, file sao lưu `*.json` của người dùng, ảnh cá nhân.
 

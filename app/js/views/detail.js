@@ -15,10 +15,13 @@ export async function render(root, { id }, ctx) {
 
   root.innerHTML = `
     <div class="detail">
-      ${urls[0]
-        ? `<img class="hero" src="${urls[0]}" data-i="0" alt="">`
+      ${urls.length
+        ? `<div class="gallery" id="gallery">${photos.map((ph, i) => `
+            <div class="slide"><img src="${urls[i]}" data-i="${i}" alt="" ${i ? 'loading="lazy"' : ''}>${ph.caption ? `<span class="cap">${esc(ph.caption)}</span>` : ''}</div>`).join('')}</div>
+           ${urls.length > 1 ? `<div class="dots" id="dots">${urls.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}`
         : `<div class="hero-empty" style="background:color-mix(in srgb, ${c.color} 12%, var(--c-bg))">${catBadge(c)}</div>`}
       <div class="sheet">
+        <button class="fav ${p.favorite ? 'on' : ''}" id="fav" aria-label="Muốn quay lại">${icon(p.favorite ? 'heartFill' : 'heart')}</button>
         <h2>${esc(p.name)}</h2>
         <div class="meta">${starsHtml(p.rating, 'lg')}${p.price ? `<span class="price">${PRICES[p.price]}</span>` : ''}</div>
         <div class="meta" style="color:${c.color};font-weight:600">${icon(c.icon, 'sm')}${c.label}
@@ -34,14 +37,31 @@ export async function render(root, { id }, ctx) {
       ${p.dishes ? `<div class="info-block"><span class="label">Món đã ăn / nên thử</span><div>${esc(p.dishes)}</div></div>` : ''}
       ${p.note ? `<div class="info-block"><span class="label">Ghi chú</span><p class="note">${esc(p.note)}</p></div>` : ''}
 
-      ${urls.length > 1 ? `<div class="info-block"><span class="label">Ảnh (${urls.length})</span>
-        <div class="photo-grid">${urls.map((u, i) => `<div class="ph"><img src="${u}" data-i="${i}" alt="" loading="lazy"></div>`).join('')}</div></div>` : ''}
 
       <div class="actions">
         <a class="btn ghost" href="#/edit/${p.id}">${icon('edit')} Sửa</a>
         <button class="btn danger" id="del">${icon('trash')} Xoá</button>
       </div>
     </div>`;
+
+  // Chấm chỉ số ảnh khi trượt
+  const gal = root.querySelector('#gallery'), dots = root.querySelector('#dots');
+  if (gal && dots) {
+    gal.addEventListener('scroll', () => {
+      const i = Math.round(gal.scrollLeft / gal.clientWidth);
+      dots.querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k === i));
+    }, { passive: true });
+  }
+
+  // Muốn quay lại (yêu thích)
+  root.querySelector('#fav').onclick = async e => {
+    const b = e.currentTarget;
+    p.favorite = !p.favorite;
+    await db.savePlace(p);
+    b.classList.toggle('on', p.favorite);
+    b.innerHTML = icon(p.favorite ? 'heartFill' : 'heart');
+    toast(p.favorite ? 'Đã thêm vào "Muốn quay lại"' : 'Đã bỏ khỏi "Muốn quay lại"');
+  };
 
   // Bấm ảnh để xem to
   root.addEventListener('click', e => {

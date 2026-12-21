@@ -22,7 +22,7 @@ export async function exportBackup() {
   const outPhotos = [];
   for (const p of photos) {
     outPhotos.push({
-      id: p.id, placeId: p.placeId, createdAt: p.createdAt,
+      id: p.id, placeId: p.placeId, createdAt: p.createdAt, caption: p.caption || '',
       blob: await blobToDataUrl(p.blob),
       thumb: p.thumb ? await blobToDataUrl(p.thumb) : null,
     });
@@ -60,7 +60,7 @@ export async function importBackup(file) {
   for (const ph of data.photos || []) {
     if (await db.getPhoto(ph.id)) continue;
     await db.addPhoto({
-      id: ph.id, placeId: ph.placeId, createdAt: ph.createdAt,
+      id: ph.id, placeId: ph.placeId, createdAt: ph.createdAt, caption: ph.caption || '',
       blob: await dataUrlToBlob(ph.blob),
       thumb: ph.thumb ? await dataUrlToBlob(ph.thumb) : null,
     });

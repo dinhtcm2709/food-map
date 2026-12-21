@@ -23,22 +23,47 @@ export function catBadge(c, cls = '') {
   return `<span class="badge ${cls}" style="--cat:${c.color}">${icon(c.icon)}</span>`;
 }
 
-// Sao đánh giá: sao đặc màu vàng + sao xám
+// ---------- Đánh giá (bước 0,5 sao) ----------
+// Một ngôi sao: nền xám + phần vàng cắt theo % (0, 50, 100)
+export function starCells(n) {
+  let s = '';
+  for (let i = 1; i <= 5; i++) {
+    const fill = Math.max(0, Math.min(1, n - (i - 1))) * 100;
+    s += `<span class="st">${icon('star')}<span class="st-fill" style="width:${fill}%">${icon('star')}</span></span>`;
+  }
+  return s;
+}
+
+// "4,5" theo kiểu Việt Nam
+export function fmtRating(n) {
+  return (Number(n) || 0).toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+
+export function ratingLabel(n) {
+  if (!n) return 'Chưa chấm';
+  if (n <= 1) return 'Không nên đến';
+  if (n <= 2) return 'Tạm được';
+  if (n <= 3) return 'Bình thường';
+  if (n <= 4) return 'Ngon';
+  if (n < 5) return 'Rất ngon';
+  return 'Tuyệt đỉnh';
+}
+
+// Hiển thị: sao + điểm số
 export function starsHtml(n, cls = '') {
   n = Number(n) || 0;
   if (!n) return '';
-  let s = '';
-  for (let i = 1; i <= 5; i++) s += icon('star', i <= n ? 'on' : '');
-  return `<span class="stars ${cls}">${s}</span>`;
+  return `<span class="stars ${cls}">${starCells(n)}<b>${fmtRating(n)}</b></span>`;
 }
 
 export function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+// Dạng chữ (dùng khi chia sẻ)
 export function stars(n) {
   n = Number(n) || 0;
-  return n ? '★'.repeat(n) + '☆'.repeat(5 - n) : '';
+  return n ? `★ ${fmtRating(n)}/5` : '';
 }
 
 export function fmtDate(iso) {
