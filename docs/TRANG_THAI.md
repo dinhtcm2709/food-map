@@ -5,12 +5,12 @@
 ## Hiện tại
 
 - Đã dựng xong khung dự án + MVP v0.1 (PWA, IndexedDB, Leaflet).
-- Chưa đưa lên GitHub.
+- Repo: https://github.com/dinhtcm2709/food-map
+- App: https://dinhtcm2709.github.io/food-map/ (GitHub Pages, deploy bằng Actions)
 
 ## Việc tiếp theo
 
-1. Tạo repo GitHub, push, bật Pages (xem `HUONG_DAN_TRIEN_KHAI.md`).
-2. Cài lên điện thoại, dùng thử, ghi lỗi / ý tưởng bên dưới.
+1. Cài lên điện thoại, dùng thử, ghi lỗi / ý tưởng bên dưới.
 
 ## Lỗi / ý tưởng ghi nhận khi dùng
 
