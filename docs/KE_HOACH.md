@@ -22,10 +22,14 @@
 - [x] Đánh giá nửa sao
 - [x] Muốn quay lại (yêu thích) + lọc
 
-## v0.5 - Dùng thật, sửa vặt
+## v0.4 - Chỉ đường (thử rồi bỏ)
+
+- [x] Chỉ đường mở Google Maps (dẫn đường trong app đã thử ở v0.4.0, bỏ ở v0.4.1 cho nhẹ)
+
+## v0.5 - Dùng thật, sửa vặt (việc tiếp theo)
 
 - [ ] Dùng thử 1-2 tuần trên điện thoại, ghi lỗi vào `TRANG_THAI.md`
-- [ ] Thẻ (tag) tự do: "đi với gia đình", "view đẹp", "muốn quay lại"...
+- [ ] Thẻ (tag) tự do: "đi với gia đình", "view đẹp"...
 - [ ] Danh sách "Muốn đi" (chưa đi, lưu trước)
 - [ ] Chấm điểm chi tiết (món, không gian, phục vụ, giá) nếu thấy cần
 - [ ] Đổi ảnh bìa, sắp xếp lại ảnh
