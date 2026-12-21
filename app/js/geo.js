@@ -30,6 +30,15 @@ export function createMap(L, el, center, zoom = 15) {
   return map;
 }
 
+// Ghim bản đồ dạng giọt nước, màu + icon theo loại
+export function pinIcon(L, color, svg) {
+  return L.divIcon({
+    className: '',
+    html: `<div class="mk" style="--cat:${color}">${svg}</div>`,
+    iconSize: [32, 32], iconAnchor: [16, 38], popupAnchor: [0, -34],
+  });
+}
+
 // Tâm mặc định: TP.HCM
 export const DEFAULT_CENTER = [10.7769, 106.7009];
 

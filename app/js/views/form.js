@@ -2,8 +2,9 @@
 
 import * as db from '../db.js';
 import { processImage, blobUrl } from '../photo.js';
-import { getPosition, reverseGeocode, loadLeaflet, createMap, DEFAULT_CENTER } from '../geo.js';
-import { CATEGORIES, PRICES, esc, today, toast } from '../utils.js';
+import { getPosition, reverseGeocode, loadLeaflet, createMap, pinIcon, DEFAULT_CENTER } from '../geo.js';
+import { icon } from '../icons.js';
+import { CATEGORIES, PRICE_LABELS, cat, esc, today, toast } from '../utils.js';
 
 export async function render(root, { id }, ctx) {
   const editing = id ? await db.getPlace(id) : null;
@@ -20,55 +21,83 @@ export async function render(root, { id }, ctx) {
 
   root.innerHTML = `
     <form id="f" autocomplete="off">
-      <label>Ảnh</label>
+      <span class="label">Ảnh</span>
       <div class="photo-grid" id="photos"></div>
       <input type="file" id="file" accept="image/*" multiple hidden>
 
-      <label for="name">Tên quán / địa điểm *</label>
-      <input id="name" required maxlength="120" value="${esc(p.name)}" placeholder="VD: Phở Thìn Lò Đúc">
+      <div class="field">
+        <label for="name">Tên quán / địa điểm</label>
+        <input id="name" required maxlength="120" value="${esc(p.name)}" placeholder="VD: Phở Thìn Lò Đúc">
+      </div>
 
-      <div class="row">
-        <div>
-          <label for="category">Loại</label>
-          <select id="category">${CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.label}</option>`).join('')}</select>
-        </div>
-        <div>
-          <label for="price">Giá</label>
-          <select id="price">${PRICES.map((v, i) => `<option value="${i}">${v || '—'}</option>`).join('')}</select>
+      <div class="field">
+        <span class="label">Loại</span>
+        <div class="cat-pick" id="category">
+          ${CATEGORIES.map(c => `<button type="button" data-v="${c.id}" style="--cat:${c.color}">${`<span class="badge" style="--cat:${c.color}">${icon(c.icon)}</span>`}${c.label}</button>`).join('')}
         </div>
       </div>
 
-      <label>Đánh giá</label>
-      <div class="rating-input" id="rating">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-v="${i}">★</button>`).join('')}</div>
-
-      <label for="visitedAt">Ngày đi</label>
-      <input id="visitedAt" type="date" value="${esc(p.visitedAt || '')}">
-
-      <label>Vị trí</label>
-      <div class="row">
-        <button type="button" class="btn" id="gps">📍 Lấy vị trí hiện tại</button>
-        <button type="button" class="btn" id="addr" title="Điền địa chỉ theo vị trí">🏠 Tra địa chỉ</button>
+      <div class="field">
+        <span class="label">Đánh giá</span>
+        <div class="rating-input" id="rating">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-v="${i}" aria-label="${i} sao">${icon('star')}</button>`).join('')}</div>
       </div>
-      <div class="pick-map" id="pickmap"></div>
-      <div class="hint" id="coord"></div>
 
-      <label for="address">Địa chỉ</label>
-      <input id="address" maxlength="250" value="${esc(p.address)}" placeholder="Số nhà, đường, quận...">
+      <div class="row">
+        <div class="field">
+          <label for="price">Giá / người</label>
+          <select id="price">${PRICE_LABELS.map((v, i) => `<option value="${i}">${v}</option>`).join('')}</select>
+        </div>
+        <div class="field">
+          <label for="visitedAt">Ngày đi</label>
+          <input id="visitedAt" type="date" value="${esc(p.visitedAt || '')}">
+        </div>
+      </div>
 
-      <label for="dishes">Món đã ăn / nên thử</label>
-      <input id="dishes" maxlength="250" value="${esc(p.dishes)}" placeholder="VD: phở tái lăn, quẩy">
+      <div class="field">
+        <span class="label">Vị trí</span>
+        <div class="row">
+          <button type="button" class="btn" id="gps">${icon('locate')} Vị trí của tôi</button>
+          <button type="button" class="btn" id="addr">${icon('home')} Tra địa chỉ</button>
+        </div>
+        <div class="pick-map" id="pickmap"></div>
+        <div class="hint" id="coord"></div>
+      </div>
 
-      <label for="note">Ghi chú</label>
-      <textarea id="note" maxlength="2000" placeholder="Cảm nhận, giờ mở cửa, chỗ gửi xe...">${esc(p.note)}</textarea>
+      <div class="field">
+        <label for="address">Địa chỉ</label>
+        <input id="address" maxlength="250" value="${esc(p.address)}" placeholder="Số nhà, đường, quận...">
+      </div>
+
+      <div class="field">
+        <label for="dishes">Món đã ăn / nên thử</label>
+        <input id="dishes" maxlength="250" value="${esc(p.dishes)}" placeholder="VD: phở tái lăn, quẩy">
+      </div>
+
+      <div class="field">
+        <label for="note">Ghi chú</label>
+        <textarea id="note" maxlength="2000" placeholder="Cảm nhận, giờ mở cửa, chỗ gửi xe...">${esc(p.note)}</textarea>
+      </div>
 
       <div class="actions">
-        <button type="submit" class="btn primary" id="save">💾 Lưu</button>
+        <button type="submit" class="btn primary" id="save">${icon('check')} Lưu địa điểm</button>
       </div>
     </form>`;
 
   const $ = s => root.querySelector(s);
-  $('#category').value = p.category;
   $('#price').value = String(p.price || 0);
+
+  let map, marker, L; // bản đồ chọn vị trí (khởi tạo bên dưới)
+
+  // ---------- Loại ----------
+  function drawCat() {
+    root.querySelectorAll('#category button').forEach(b => b.classList.toggle('on', b.dataset.v === p.category));
+    if (marker && L) marker.setIcon(pinIcon(L, cat(p.category).color, icon(cat(p.category).icon)));
+  }
+  $('#category').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) { p.category = b.dataset.v; drawCat(); }
+  });
+  drawCat();
 
   // ---------- Đánh giá sao ----------
   function drawRating() {
@@ -90,8 +119,8 @@ export async function render(root, { id }, ctx) {
       ...newPhotos.map(ph => ({ key: ph.tempId, url: blobUrl(ph.thumb) })),
     ];
     $('#photos').innerHTML = items.map(it => `
-      <div class="ph"><img src="${it.url}" alt=""><button type="button" class="del" data-key="${it.key}">✕</button></div>`).join('')
-      + `<button type="button" class="photo-add" id="addphoto">📷<br>Chụp / chọn ảnh</button>`;
+      <div class="ph"><img src="${it.url}" alt=""><button type="button" class="del" data-key="${it.key}" aria-label="Bỏ ảnh">${icon('close')}</button></div>`).join('')
+      + `<button type="button" class="photo-add" id="addphoto">${icon('camera')}Thêm ảnh</button>`;
   }
   $('#photos').addEventListener('click', e => {
     if (e.target.closest('#addphoto')) return $('#file').click();
@@ -120,16 +149,16 @@ export async function render(root, { id }, ctx) {
   drawPhotos();
 
   // ---------- Bản đồ chọn vị trí ----------
-  let map, marker, L;
   function showCoord() {
     $('#coord').textContent = p.lat != null
-      ? `Toạ độ: ${p.lat.toFixed(6)}, ${p.lng.toFixed(6)} · chạm bản đồ để chỉnh`
-      : 'Chưa có vị trí · bấm "Lấy vị trí hiện tại" hoặc chạm vào bản đồ';
+      ? 'Đã có vị trí · chạm hoặc kéo ghim trên bản đồ để chỉnh'
+      : 'Chưa có vị trí · bấm "Vị trí của tôi" hoặc chạm vào bản đồ';
   }
   function setLatLng(lat, lng, pan = true) {
     p.lat = lat; p.lng = lng;
     if (map) {
-      if (!marker) marker = L.marker([lat, lng], { draggable: true }).addTo(map)
+      const c = cat(p.category);
+      if (!marker) marker = L.marker([lat, lng], { draggable: true, icon: pinIcon(L, c.color, icon(c.icon)) }).addTo(map)
         .on('dragend', ev => { const ll = ev.target.getLatLng(); setLatLng(ll.lat, ll.lng, false); });
       else marker.setLatLng([lat, lng]);
       if (pan) map.setView([lat, lng], Math.max(map.getZoom(), 16));
@@ -183,7 +212,6 @@ export async function render(root, { id }, ctx) {
     try {
       Object.assign(p, {
         name,
-        category: $('#category').value,
         price: +$('#price').value,
         visitedAt: $('#visitedAt').value,
         address: $('#address').value.trim(),

@@ -22,6 +22,9 @@ App cá nhân trên điện thoại: lưu quán ăn/địa điểm đã đi, ch�
 | `app/js/photo.js` | Nén ảnh (cạnh dài 1600px, thumb 320px, JPEG 0.8) |
 | `app/js/geo.js` | GPS, tra địa chỉ, nạp Leaflet, link Google Maps |
 | `app/js/backup.js` | Xuất/nhập file sao lưu JSON (ảnh dạng base64) |
+| `app/js/icons.js` | Bộ icon SVG nét tự vẽ: `icon('ten')`, `<i data-icon="ten">` |
+| `app/js/theme.js` | Tone màu + sáng/tối, lưu `localStorage` (`foodmap.theme`), nạp sớm trong `<head>` |
+| `app/js/utils.js` | Danh mục (icon + màu riêng), mức giá ₫, hàm định dạng |
 | `app/js/views/` | Mỗi màn hình 1 file, export `render(root, params, ctx)`, trả về hàm dọn dẹp (nếu có) |
 | `app/sw.js` | Service worker: cache vỏ app để chạy offline |
 | `scripts/` | Công cụ phụ (tạo icon) - không deploy |
@@ -33,6 +36,9 @@ App cá nhân trên điện thoại: lưu quán ăn/địa điểm đã đi, ch�
 - Thêm file JS/CSS mới vào `app/` → **thêm vào danh sách `SHELL` trong `app/sw.js`**.
 - Mỗi lần phát hành: tăng `APP_VERSION` ([app/js/version.js](app/js/version.js)) **và** `CACHE_VERSION` ([app/sw.js](app/sw.js)) cùng số.
 - Đổi cấu trúc dữ liệu IndexedDB → tăng `DB_VERSION` trong `db.js`, viết migrate trong `onupgradeneeded`, không làm mất dữ liệu cũ. Cập nhật luôn `backup.js` nếu cần.
+- **Không dùng emoji** trong giao diện: dùng `icon()` từ `icons.js` (thêm icon mới: nét 1.8, khung 24x24).
+- Màu luôn qua biến CSS (`--c-primary`, `--c-soft`, `--c-on-soft`, `--c-bg`, `--c-card`, `--c-border`) để đổi tone/tối không vỡ.
+- Đổi icon app: sửa `scripts/tao_icon.py` rồi chạy lại (tạo cả PNG và `icon.svg`).
 - Ô nhập `font-size >= 16px` (iOS không tự phóng to). Giao diện ưu tiên điện thoại dọc.
 - Không đưa vào repo: dữ liệu thật, file sao lưu `*.json` của người dùng, ảnh cá nhân.
 

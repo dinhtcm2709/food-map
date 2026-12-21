@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#e8590c">
+  <meta name="theme-color" content="#fff7f3">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Food Map">
@@ -12,21 +12,22 @@
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
 </head>
 <body>
   <header class="topbar">
-    <button id="btn-back" class="icon-btn" hidden aria-label="Quay lại">&#8592;</button>
+    <button id="btn-back" class="icon-btn" hidden aria-label="Quay lại"><i data-icon="back"></i></button>
     <h1 id="title">Food Map</h1>
     <span class="spacer"></span>
+    <a href="#/settings" id="btn-settings" class="icon-btn" aria-label="Cài đặt"><i data-icon="settings"></i></a>
   </header>
 
   <main id="view" class="view"></main>
 
   <nav class="tabbar">
-    <a href="#/" data-tab="list"><span>&#9776;</span>Danh sách</a>
-    <a href="#/map" data-tab="map"><span>&#128506;</span>Bản đồ</a>
-    <a href="#/add" data-tab="add" class="tab-add"><span>&#65291;</span>Thêm</a>
-    <a href="#/settings" data-tab="settings"><span>&#9881;</span>Cài đặt</a>
+    <a href="#/" data-tab="list"><i data-icon="list"></i><span>Danh sách</span></a>
+    <a href="#/add" data-tab="add" class="tab-add" aria-label="Thêm địa điểm"><b><i data-icon="plus"></i></b><span>Thêm</span></a>
+    <a href="#/map" data-tab="map"><i data-icon="map"></i><span>Bản đồ</span></a>
   </nav>
 
   <div id="toast" class="toast" hidden></div>

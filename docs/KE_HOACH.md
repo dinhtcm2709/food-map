@@ -10,7 +10,13 @@
 - [x] Sao lưu / khôi phục file JSON
 - [x] Chạy offline, cài lên màn hình chính
 
-## v0.2 - Dùng thật, sửa vặt
+## v0.2 - Giao diện (đã có)
+
+- [x] Bộ icon riêng, bỏ emoji; màu theo loại địa điểm
+- [x] Chọn tone màu, chế độ sáng/tối
+- [x] Icon app mới
+
+## v0.3 - Dùng thật, sửa vặt
 
 - [ ] Dùng thử 1-2 tuần trên điện thoại, ghi lỗi vào `TRANG_THAI.md`
 - [ ] Thẻ (tag) tự do: "đi với gia đình", "view đẹp", "muốn quay lại"...
@@ -18,7 +24,7 @@
 - [ ] Nhắc sao lưu nếu lâu chưa xuất file
 - [ ] Lọc theo khu vực / thành phố, theo khoảng cách gần mình
 
-## v0.3 - Nhiều lần ghé
+## v0.4 - Nhiều lần ghé
 
 - [ ] Một địa điểm có nhiều lần ghé (ngày, món, ảnh, chi phí từng lần)
 - [ ] Thống kê: số quán, chi tiêu theo tháng, loại hay đi

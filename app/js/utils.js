@@ -1,16 +1,35 @@
+import { icon } from './icons.js';
+
+// Mỗi loại có icon + màu riêng (dùng cho nhãn, ảnh trống, ghim bản đồ)
 export const CATEGORIES = [
-  { id: 'an', label: 'Quán ăn', icon: '🍜' },
-  { id: 'cafe', label: 'Cà phê', icon: '☕' },
-  { id: 'nhau', label: 'Nhậu / Bar', icon: '🍻' },
-  { id: 'banh', label: 'Bánh / Tráng miệng', icon: '🍰' },
-  { id: 'dulich', label: 'Du lịch', icon: '🏞️' },
-  { id: 'khac', label: 'Khác', icon: '📍' },
+  { id: 'an', label: 'Quán ăn', icon: 'bowl', color: '#e8743b' },
+  { id: 'cafe', label: 'Cà phê', icon: 'coffee', color: '#9b6b47' },
+  { id: 'nhau', label: 'Nhậu / Bar', icon: 'drink', color: '#c99a14' },
+  { id: 'banh', label: 'Bánh ngọt', icon: 'cake', color: '#d9668f' },
+  { id: 'dulich', label: 'Du lịch', icon: 'mountain', color: '#3c9a6b' },
+  { id: 'khac', label: 'Khác', icon: 'bookmark', color: '#6a78cf' },
 ];
 
-export const PRICES = ['', '$', '$$', '$$$', '$$$$'];
+// Mức giá / người
+export const PRICES = ['', '₫', '₫₫', '₫₫₫', '₫₫₫₫'];
+export const PRICE_LABELS = ['Chưa chọn', '₫  dưới 50k', '₫₫  50k - 150k', '₫₫₫  150k - 400k', '₫₫₫₫  trên 400k'];
 
 export function cat(id) {
   return CATEGORIES.find(c => c.id === id) || CATEGORIES[CATEGORIES.length - 1];
+}
+
+// Nhãn tròn có icon loại địa điểm
+export function catBadge(c, cls = '') {
+  return `<span class="badge ${cls}" style="--cat:${c.color}">${icon(c.icon)}</span>`;
+}
+
+// Sao đánh giá: sao đặc màu vàng + sao xám
+export function starsHtml(n, cls = '') {
+  n = Number(n) || 0;
+  if (!n) return '';
+  let s = '';
+  for (let i = 1; i <= 5; i++) s += icon('star', i <= n ? 'on' : '');
+  return `<span class="stars ${cls}">${s}</span>`;
 }
 
 export function esc(s) {

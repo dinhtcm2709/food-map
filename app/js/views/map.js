@@ -1,6 +1,7 @@
 import * as db from '../db.js';
-import { loadLeaflet, createMap, getPosition, DEFAULT_CENTER } from '../geo.js';
-import { cat, esc, stars } from '../utils.js';
+import { loadLeaflet, createMap, getPosition, pinIcon, DEFAULT_CENTER } from '../geo.js';
+import { icon } from '../icons.js';
+import { cat, esc, starsHtml } from '../utils.js';
 
 export async function render(root, _params, ctx) {
   ctx.setTitle('Bản đồ');
@@ -11,7 +12,7 @@ export async function render(root, _params, ctx) {
   try {
     L = await loadLeaflet();
   } catch (err) {
-    root.innerHTML = `<div class="empty">${esc(err.message)}</div>`;
+    root.innerHTML = `<div class="empty"><div class="art">${icon('map')}</div><p>${esc(err.message)}</p></div>`;
     return;
   }
   if (!root.isConnected) return;
@@ -21,13 +22,8 @@ export async function render(root, _params, ctx) {
 
   const markers = places.map(p => {
     const c = cat(p.category);
-    const icon = L.divIcon({
-      className: '',
-      html: `<div style="font-size:26px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))">${c.icon}</div>`,
-      iconSize: [28, 28], iconAnchor: [14, 14],
-    });
-    return L.marker([p.lat, p.lng], { icon }).addTo(map)
-      .bindPopup(`<a href="#/place/${p.id}">${esc(p.name)}</a><br><span style="color:#f59e0b">${stars(p.rating)}</span>`);
+    return L.marker([p.lat, p.lng], { icon: pinIcon(L, c.color, icon(c.icon)) }).addTo(map)
+      .bindPopup(`<a href="#/place/${p.id}">${esc(p.name)}</a>${starsHtml(p.rating)}`);
   });
 
   if (markers.length) {
@@ -37,8 +33,10 @@ export async function render(root, _params, ctx) {
   // Chấm xanh: vị trí hiện tại
   getPosition().then(pos => {
     if (!root.isConnected) return; // đã rời màn hình
-    L.circleMarker([pos.lat, pos.lng], { radius: 8, color: '#fff', weight: 2, fillColor: '#2563eb', fillOpacity: 1 })
-      .addTo(map).bindPopup('Bạn đang ở đây');
+    L.marker([pos.lat, pos.lng], {
+      icon: L.divIcon({ className: '', html: '<div class="me-dot"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }),
+      zIndexOffset: 1000,
+    }).addTo(map).bindPopup('Bạn đang ở đây');
     if (!markers.length) map.setView([pos.lat, pos.lng], 15);
   }).catch(() => {});
 

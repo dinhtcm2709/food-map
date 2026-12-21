@@ -4,7 +4,7 @@
 
 ## Hiện tại
 
-- Đã dựng xong khung dự án + MVP v0.1 (PWA, IndexedDB, Leaflet).
+- Bản hiện tại: v0.2.0 (giao diện mới, chọn tone màu, chế độ tối).
 - Repo: https://github.com/dinhtcm2709/food-map
 - App: https://dinhtcm2709.github.io/food-map/ (GitHub Pages, deploy bằng Actions)
 

@@ -7,6 +7,9 @@
 //   #/settings      cài đặt, sao lưu
 
 import { revokeAll } from './photo.js';
+import { hydrateIcons } from './icons.js';
+
+hydrateIcons();
 
 const routes = [
   { re: /^\/$/, tab: 'list', load: () => import('./views/list.js') },
@@ -48,6 +51,7 @@ async function route() {
   revokeAll();
   ctx.fullWidth(false);
   document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('active', a.dataset.tab === r.tab));
+  document.getElementById('btn-settings').classList.toggle('active', r.tab === 'settings');
 
   const root = document.createElement('div');
   viewEl.replaceChildren(root);
