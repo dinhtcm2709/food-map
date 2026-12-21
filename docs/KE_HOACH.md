@@ -22,12 +22,6 @@
 - [x] Đánh giá nửa sao
 - [x] Muốn quay lại (yêu thích) + lọc
 
-## v0.4 - Chỉ đường trong app (đã có)
-
-- [x] Tuyến xe / đi bộ, các bước tiếng Việt, dẫn đường bám GPS, tìm lại khi lệch
-- [ ] Đọc hướng dẫn bằng giọng nói (Web Speech, tiếng Việt tuỳ máy)
-- [ ] Xoay bản đồ theo hướng đi
-
 ## v0.5 - Dùng thật, sửa vặt
 
 - [ ] Dùng thử 1-2 tuần trên điện thoại, ghi lỗi vào `TRANG_THAI.md`

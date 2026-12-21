@@ -23,8 +23,6 @@ App cá nhân trên điện thoại: lưu quán ăn/địa điểm đã đi, ch�
 | `app/js/geo.js` | GPS, tra địa chỉ, nạp Leaflet, link Google Maps |
 | `app/js/backup.js` | Xuất/nhập file sao lưu JSON (ảnh dạng base64) |
 | `app/js/camera.js` | Camera kiểu Locket (`getUserMedia`, khung vuông 1440px, chú thích ảnh); không mở được thì chọn từ thư viện |
-| `app/js/route.js` | Tìm đường OSRM (FOSSGIS: xe / đi bộ, dự phòng OSRM demo), câu hướng dẫn tiếng Việt, tính vị trí trên tuyến |
-| `app/js/views/route.js` | Màn chỉ đường `#/route/:id`: tuyến, thời gian, dẫn đường bám GPS, tự tìm lại khi lệch, báo đến nơi, giữ màn hình sáng |
 | `app/js/icons.js` | Bộ icon SVG nét tự vẽ: `icon('ten')`, `<i data-icon="ten">` |
 | `app/js/theme.js` | Tone màu + sáng/tối, lưu `localStorage` (`foodmap.theme`), nạp sớm trong `<head>` |
 | `app/js/utils.js` | Danh mục (icon + màu riêng), mức giá ₫, hàm định dạng |
@@ -43,7 +41,7 @@ App cá nhân trên điện thoại: lưu quán ăn/địa điểm đã đi, ch�
 - Màu luôn qua biến CSS (`--c-primary`, `--c-soft`, `--c-on-soft`, `--c-bg`, `--c-card`, `--c-border`) để đổi tone/tối không vỡ.
 - Đổi icon app: sửa `scripts/tao_icon.py` rồi chạy lại (tạo cả PNG và `icon.svg`).
 - Dữ liệu: `places.rating` là số bước 0,5 (0 = chưa chấm), `places.favorite` (Muốn quay lại); `photos.caption` (chú thích kiểu Locket). Ảnh đầu tiên trong `photoIds` là ảnh bìa.
-- Chỉ đường: thời gian xe = max(OSRM x 1,5; quãng đường / 25 km/h) vì OSRM không có kẹt xe. Phải giữ ghi nguồn "OSRM / FOSSGIS" trên bản đồ (điều kiện dùng miễn phí). Không gọi lại tuyến quá 1 lần / 15 giây.
+- Chỉ đường: **mở Google Maps** (`mapsLink()` trong `geo.js`), không làm dẫn đường trong app (đã thử ở v0.4.0, bỏ ở v0.4.1 cho nhẹ; code cũ ở commit `82233fa`).
 - Thẻ `<html>` có `data-mode` (sáng/tối): khi bắt sự kiện bằng `closest('[data-...]')` phải giới hạn trong vùng của mình.
 - Ô nhập `font-size >= 16px` (iOS không tự phóng to). Giao diện ưu tiên điện thoại dọc.
 - Không đưa vào repo: dữ liệu thật, file sao lưu `*.json` của người dùng, ảnh cá nhân.

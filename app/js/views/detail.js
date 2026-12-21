@@ -29,7 +29,7 @@ export async function render(root, { id }, ctx) {
         ${p.address ? `<div class="meta">${icon('pin', 'sm')}<span>${esc(p.address)}</span></div>` : ''}
 
         <div class="actions">
-          <a class="btn primary" href="#/route/${p.id}">${icon('navigate')} Chỉ đường</a>
+          <a class="btn primary" href="${mapsLink(p)}" target="_blank" rel="noopener">${icon('navigate')} Chỉ đường</a>
           <button class="btn" id="share">${icon('share')} Chia sẻ</button>
         </div>
       </div>
