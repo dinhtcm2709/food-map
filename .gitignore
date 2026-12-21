@@ -1,0 +1,14 @@
+# File sao lưu dữ liệu cá nhân - không đưa lên GitHub
+foodmap_backup_*.json
+_LOCAL/
+
+# Hệ điều hành / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
